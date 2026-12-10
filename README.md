@@ -39,6 +39,12 @@ For a production-style local run, first start FastAPI, then run `npm run build` 
 
 SQLite accounts and research history require a separate data migration to appear in Neon. Existing passwords and sessions are not imported. For managed accounts, users can edit the ResearchDesk display name and preferences. Identity email changes and account deletion are handled through Neon administration.
 
+## Vercel Services
+
+Import the repository root into a Vercel project with the Services framework. Next.js handles the website, `/api/auth/*`, and `/api/v1/*`. It reaches the internal FastAPI service through the runtime binding `RESEARCHDESK_BACKEND_SERVICE_URL`, which Vercel provides automatically.
+
+Use Vercel’s environment settings for the Neon Auth and Postgres values below. Set `APP_ENV=production` and set `CORS_ORIGINS` to the exact public frontend origin. Run `vercel dev --local` from the repository root to test both services locally.
+
 ## Private configuration
 
 | Setting | Purpose |
@@ -47,7 +53,7 @@ SQLite accounts and research history require a separate data migration to appear
 | `DATABASE_URL_UNPOOLED` | Direct Postgres connection for schema initialization. |
 | `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL` | Matched managed identity endpoint and verification keys for this branch. |
 | `NEON_AUTH_COOKIE_SECRET` | Server-only Next.js signing secret, at least 32 random characters. |
-| `RESEARCHDESK_BACKEND_URL` | Server-only Next.js proxy destination. Set before the frontend build. |
+| `RESEARCHDESK_BACKEND_URL` | Optional server-only backend URL for standalone runs. Vercel Services supplies its own runtime binding. |
 | `RESEARCH_ENABLED`, `PAID_RESEARCH_ENABLED` | Global research and credentialed provider controls. |
 | `TAVILY_API_KEY` | Primary credentialed web research. |
 | `EXA_API_KEY` | Optional semantic search. |

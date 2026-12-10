@@ -1,3 +1,4 @@
+import { backendApiUrl } from "@/lib/backend-url";
 import { neonAuth } from "@/lib/neon-auth-server";
 
 type Context = { params: Promise<{ path: string[] }> };
@@ -13,8 +14,8 @@ async function proxy(request: Request, { params }: Context) {
   }
   const route = path.join("/");
   try {
-    const backend = (process.env.RESEARCHDESK_BACKEND_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
-    const destination = `${backend}/api/v1/${path.map(encodeURIComponent).join("/")}${new URL(request.url).search}`;
+    const destination = backendApiUrl(path.map(encodeURIComponent).join("/"));
+    destination.search = new URL(request.url).search;
     const headers = new Headers();
     for (const name of requestHeaders) {
       const value = request.headers.get(name);
