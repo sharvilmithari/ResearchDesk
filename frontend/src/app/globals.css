@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: var(--font-sans), Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: #f4f4f5;
+    color: #09090b;
+    letter-spacing: -0.012em;
+  }
+
+  .dark body {
+    background-color: #040405;
+    color: #fafafa;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Monochrome ambient mesh + subtle architectural grid */
+.bw-ambient-bg {
+  background-color: #f5f5f7;
+  background-image:
+    radial-gradient(at 15% 6%, rgba(0, 0, 0, 0.06) 0px, transparent 48%),
+    radial-gradient(at 85% 10%, rgba(0, 0, 0, 0.04) 0px, transparent 42%),
+    radial-gradient(at 50% 92%, rgba(0, 0, 0, 0.035) 0px, transparent 50%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+
+.dark .bw-ambient-bg {
+  background-color: #040405;
+  background-image:
+    radial-gradient(at 18% 5%, rgba(255, 255, 255, 0.095) 0px, transparent 46%),
+    radial-gradient(at 84% 12%, rgba(255, 255, 255, 0.055) 0px, transparent 42%),
+    radial-gradient(at 50% 95%, rgba(255, 255, 255, 0.04) 0px, transparent 48%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: 1px solid rgba(9, 9, 11, 0.09);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.024) 100%
+  );
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(9, 9, 11, 0.1);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .glass-header {
+  background: rgba(12, 12, 14, 0.68);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-interactive {
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.glass-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(9, 9, 11, 0.22);
+}
+
+.dark .glass-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.55);
+}
+
+.desk-page { @apply mx-auto max-w-6xl space-y-6 px-5 py-8 sm:px-8 lg:px-12 lg:py-12; }
+.brand { @apply flex items-center gap-2 font-semibold tracking-tight; }
+.primary { @apply w-fit rounded-xl bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-700 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white; }
+.quiet { @apply rounded-lg border border-zinc-500/25 px-3 py-2 text-sm hover:bg-zinc-500/10 disabled:opacity-50; }
+.field { @apply w-full rounded-xl border border-zinc-500/30 bg-white px-3 py-2.5 text-sm text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100; }
+.muted { @apply text-zinc-600 dark:text-zinc-400; }
+.panel { @apply rounded-2xl border border-zinc-500/20 bg-white/70 p-5 dark:bg-zinc-900/60 sm:p-6; }
+.title { @apply text-3xl font-semibold tracking-tight sm:text-4xl; }
+.desk-error { @apply rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { @apply outline-2 outline-offset-2 outline-indigo-500; }
