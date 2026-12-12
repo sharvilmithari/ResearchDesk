@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import List, Optional
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -66,6 +66,17 @@ class Settings(BaseSettings):
     max_agent_iterations: int = Field(default=4, ge=1, le=10, alias="MAX_AGENT_ITERATIONS")
     request_timeout_seconds: int = Field(default=30, ge=5, le=120, alias="REQUEST_TIMEOUT_SECONDS")
     require_approval_above_items: int = Field(default=100, ge=10, alias="REQUIRE_APPROVAL_ABOVE_ITEMS")
+
+    @field_validator("database_url", "database_url_unpooled")
+    @classmethod
+    def normalize_database_url(cls, value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return None
+        # A value pasted into a hosting dashboard can retain its dotenv quotes.
+        value = value.strip()
+        if len(value) >= 2 and value[0] in ("'", '"') and value[-1] == value[0]:
+            value = value[1:-1].strip()
+        return value
 
     @property
     def cors_origins(self) -> List[str]:

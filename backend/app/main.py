@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager, closing
 from datetime import datetime, timedelta, timezone
+import os
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -15,6 +16,8 @@ from app.database.db import get_connection, init_db
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     settings = get_settings()
+    if os.getenv("VERCEL") == "1" and not settings.uses_postgres:
+        raise RuntimeError("Set DATABASE_URL to the pooled Postgres URL in Vercel.")
     init_db()
     cutoff = (datetime.now(timezone.utc) - timedelta(seconds=settings.job_timeout_seconds + 60)).isoformat()
     with closing(get_connection()) as db, db:

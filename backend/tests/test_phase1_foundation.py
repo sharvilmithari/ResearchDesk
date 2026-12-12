@@ -37,6 +37,17 @@ def test_health_endpoint(client):
     assert data == {"status": "ok"}
 
 
+def test_pasted_database_urls_select_postgres(monkeypatch):
+    pooled = "postgresql://user:pass@db-pooler.example.org/app?sslmode=require"
+    direct = "postgresql://user:pass@db.example.org/app?sslmode=require"
+    monkeypatch.setenv("DATABASE_URL", f'  "{pooled}"\n')
+    monkeypatch.setenv("DATABASE_URL_UNPOOLED", f"'{direct}'")
+    settings = Settings(_env_file=None)
+    assert settings.uses_postgres
+    assert settings.database_url == pooled
+    assert settings.database_url_unpooled == direct
+
+
 def test_legacy_public_endpoints_are_gone(client):
     for endpoint in ("/integrations/status", "/usage", "/demo/sample-report"):
         assert client.get(f"/api/v1{endpoint}").status_code == 404
