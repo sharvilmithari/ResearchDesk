@@ -8,9 +8,8 @@
 
 Research companies, compare competitors, explore industry trends, understand public sentiment, and turn scattered information into structured, source-backed reports.
 
-[**Live Website**](https://YOUR-LIVE-WEBSITE-URL) · [**Demo Video**](https://YOUR-DEMO-VIDEO-URL) · [**Report an Issue**](https://github.com/YOUR-USERNAME/ResearchDesk/issues)
+[**Live Website**](https://researchdeskio.vercel.app/) · [**Report an Issue**](https://github.com/sharvilmithari/ResearchDesk/issues)
 
-<!-- Replace the three placeholder links above before publishing. -->
 
 </div>
 
@@ -87,21 +86,6 @@ flowchart TD
 
 Third-party services and public information sources are used according to their availability, permissions, and applicable terms. Individual searches may produce different levels of source coverage.
 
-## Screenshots
-
-Add screenshots of your actual deployed application to `docs/screenshots/`, then uncomment or adapt the image links below.
-
-<!--
-### Research Workspace
-![ResearchDesk research workspace](docs/screenshots/research-workspace.png)
-
-### Intelligence Report
-![ResearchDesk intelligence report](docs/screenshots/intelligence-report.png)
-
-### Competitor Analysis
-![ResearchDesk competitor analysis](docs/screenshots/competitor-analysis.png)
--->
-
 ## Getting Started
 
 > **Maintainer note:** The deployment and exact setup commands depend on this repository's real directory structure. The sections below intentionally avoid guessing file paths or environment variable names. Update this section after checking the codebase.
@@ -168,7 +152,14 @@ Feedback, bug reports, and suggestions are welcome. Please open a GitHub issue d
 
 ## License
 
-**License not specified.** Add a `LICENSE` file and update this section if you intend to make the source code available under an open-source license. A public GitHub repository is not automatically open source.
+This project is licensed under the **MIT License**.
+
+You are free to use, modify, and distribute this software in accordance with the terms of the MIT License.
+
+See the [LICENSE](LICENSE) file for the complete license terms.
+
+**Developed by Sharvil Mithari**  
+© 2026 Sharvil Mithari. Licensed under the MIT License.
 
 ---
 
